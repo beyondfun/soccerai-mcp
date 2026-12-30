@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soccerai-mcp"
+version = "0.1.2"
+description = "SoccerAI MCP server: football predictions, filters, and bet journal for LLM agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "mcp==1.30.0",
+    "httpx==0.28.1",
+]
+
+[project.scripts]
+soccerai-mcp = "soccerai_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["soccerai_mcp*"]

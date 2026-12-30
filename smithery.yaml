@@ -1,0 +1,32 @@
+# Smithery deployment manifest for the SoccerAI MCP server.
+#
+# Container runtime, stdio start command. The remote streamable-http
+# endpoint lives at https://soccerai.io/api/mcp and needs no deployment.
+runtime: "container"
+build:
+  dockerfile: "Dockerfile"
+  dockerBuildPath: "."
+startCommand:
+  type: "stdio"
+  configSchema:
+    type: object
+    properties:
+      socceraiApiKey:
+        type: string
+        title: "SoccerAI API Key"
+        description: >-
+          Optional sai_live_* Personal Access Token — unlocks the cloud
+          journal, saved filters, signals feed and plan-gated filter
+          fields. Without it the server still works anonymously with a
+          local bet journal. Create a key at
+          https://soccerai.io/member/security
+  commandFunction: |-
+    (config) => ({
+      command: "soccerai-mcp",
+      args: [],
+      env: {
+        ...(config.socceraiApiKey ? { SOCCERAI_API_KEY: config.socceraiApiKey } : {}),
+      },
+    })
+  exampleConfig:
+    socceraiApiKey: "sai_live_example"
